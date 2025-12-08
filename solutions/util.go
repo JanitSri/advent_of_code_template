@@ -1,6 +1,7 @@
 package solutions
 
 import (
+	"math"
 	"os"
 	"strconv"
 )
@@ -46,19 +47,24 @@ func contains[T comparable](a []T, x T) bool {
 }
 
 func countDigits(i int) int {
-	var r int
-
-	for i > 0 {
-		i /= 10
-		r++
+	if i == 0 {
+		return 1
 	}
-	return r
+
+	a := math.Abs(float64(i))
+	return int(math.Floor(math.Log10(a))) + 1
 }
 
-func splitDigitsInHalf(i int) []int {
+func splitDigitsInHalf(i int) (int, int, error) {
 	s := strconv.Itoa(i)
 	mid := len(s) / 2
-	l, _ := strconv.Atoi(s[:mid])
-	r, _ := strconv.Atoi(s[mid:])
-	return []int{l, r}
+	l, err := strconv.Atoi(s[:mid])
+	if err != nil {
+		return -1, -1, err
+	}
+	r, err := strconv.Atoi(s[mid:])
+	if err != nil {
+		return -1, -1, err
+	}
+	return l, r, nil
 }
